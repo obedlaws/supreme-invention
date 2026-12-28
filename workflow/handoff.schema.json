@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SDLC stage handoff",
+  "type": "object",
+  "required": ["schema_version", "project", "ticket", "change_id", "stage", "status", "artifacts", "branch", "revision", "pr", "next_action"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "project": { "type": "string", "minLength": 1 },
+    "ticket": { "type": "string", "minLength": 1, "description": "Tracker ticket URI or stable intake reference" },
+    "change_id": { "type": ["string", "null"], "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "stage": {
+      "enum": ["intake", "propose", "validate", "apply", "pr-review", "review-fixes", "post-merge-qa", "corrective-pr", "closeout"]
+    },
+    "status": { "enum": ["completed", "blocked", "awaiting-approval", "failed"] },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "branch": { "type": ["string", "null"], "minLength": 1 },
+    "revision": { "type": ["string", "null"], "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$" },
+    "pr": { "type": ["string", "null"], "minLength": 1 },
+    "next_action": { "type": "string", "minLength": 1 },
+    "blocker": { "type": "string", "minLength": 1 },
+    "decision_ref": { "type": "string", "minLength": 1 },
+    "operation_key": { "type": "string", "minLength": 1 }
+  },
+  "if": { "properties": { "status": { "const": "blocked" } } },
+  "then": { "required": ["blocker"] },
+  "additionalProperties": false
+}

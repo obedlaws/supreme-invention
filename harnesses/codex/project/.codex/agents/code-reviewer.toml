@@ -1,0 +1,5 @@
+name = "code_reviewer"
+description = "Independent reviewer for the current PR head against approved plan and acceptance criteria. Use for pr-review only."
+model = "gpt-6-luna"
+model_reasoning_effort = "low"
+developer_instructions = "Read workflow/README.md and workflow/roles/code-reviewer.md. Follow the shared handoff contract and handle pr-review only. Review the current PR head."

@@ -1,0 +1,26 @@
+# Merge only the servers needed by the active role.
+
+[mcp_servers.sdlc_gitea]
+command = "gitea-mcp"
+args = ["-t", "stdio"]
+env_vars = ["GITEA_ACCESS_TOKEN"]
+env = { GITEA_HOST = "https://od.ibredencion.org/", GITEA_READONLY = "true" }
+
+[mcp_servers.sdlc_dokploy]
+command = "npx"
+args = ["-y", "@dokploy/mcp"]
+env_vars = ["DOKPLOY_API_KEY"]
+env = { DOKPLOY_URL = "https://dok.ibredencion.org/", DOKPLOY_TOOL_PRESET = "minimal", DOKPLOY_REDACT_ENV = "true" }
+
+[mcp_servers.sdlc_docker]
+command = "docker"
+args = ["mcp", "gateway", "run", "--profile", "sdlc-qa"]
+
+[mcp_servers.sdlc_playwright]
+command = "npx"
+args = ["-y", "@playwright/mcp@latest", "--isolated"]
+
+[mcp_servers.sdlc_pinchtab]
+command = "pinchtab"
+args = ["mcp"]
+env_vars = ["PINCHTAB_TOKEN"]

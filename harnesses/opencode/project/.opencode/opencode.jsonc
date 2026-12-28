@@ -1,0 +1,12 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "sdlc-implementer",
+  "agents": {
+    "sdlc-ba": { "mode": "primary", "model": "openai/gpt-6-luna#low" },
+    "sdlc-planner": { "mode": "primary", "model": "openai/gpt-6.2-sol#medium" },
+    "sdlc-plan-reviewer": { "mode": "primary", "model": "openai/gpt-6-luna#low" },
+    "sdlc-implementer": { "mode": "primary", "model": "openai/gpt-6-luna#low" },
+    "sdlc-code-reviewer": { "mode": "primary", "model": "openai/gpt-6-luna#low" },
+    "sdlc-qa": { "mode": "primary", "model": "openai/gpt-6-luna#low" }
+  }
+}

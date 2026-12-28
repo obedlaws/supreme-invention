@@ -1,0 +1,5 @@
+name = "qa"
+description = "Post-merge QA or closeout against the exact merged revision. Use one requested stage only."
+model = "gpt-6-luna"
+model_reasoning_effort = "low"
+developer_instructions = "Read workflow/README.md and workflow/roles/qa.md. Handle only the requested post-merge-qa or closeout stage."

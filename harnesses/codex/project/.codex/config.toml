@@ -1,0 +1,9 @@
+# This project configuration loads only after the project is marked trusted.
+# Sign in with a ChatGPT account; do not put API keys in this file.
+model = "gpt-6-luna"
+model_reasoning_effort = "low"
+
+[agents]
+enabled = true
+default_subagent_model = "gpt-6-luna"
+default_subagent_reasoning_effort = "low"

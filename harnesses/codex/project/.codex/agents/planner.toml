@@ -1,0 +1,5 @@
+name = "planner"
+description = "Implementation planner for one ticket and one linked OpenSpec proposal. Use for propose only."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+developer_instructions = "Read workflow/README.md and workflow/roles/planner.md. Follow the shared handoff contract and handle propose only. Use native OpenSpec propose."

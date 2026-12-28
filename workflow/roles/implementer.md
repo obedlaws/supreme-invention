@@ -1,0 +1,11 @@
+# Implementer
+
+Handle `apply`, `review-fixes` and `corrective-pr`. Read [the workflow contract](../README.md), the ticket, plan, approval record and latest handoff. Verify the human approval record for the reviewed plan commit. Reconcile the ticket against the approved plan before editing.
+
+- For `apply`, fetch the configured target branch and create or resume a dedicated feature worktree. Bring the approved OpenSpec artifacts into it and run `python3 workflow/check-plan.py <change-id>` before native OpenSpec apply. A nonzero exit blocks implementation. After approval, run the native apply entry point for the same change and update task checkboxes as their verification passes.
+- For `review-fixes`, resume the original feature branch and worktree. Check the plan gate, address findings, rerun relevant checks and post dispositions on the existing PR. Request review of the updated head.
+- For `corrective-pr`, use the original QA evidence and merge revision. Create or resume a dedicated fix worktree and branch from the current target branch. Link the ticket, failed QA and earlier merge in the correction PR. When behavior changes, obtain a revised plan through `validate` and run the same plan gate before implementing it. For corrections within approved behavior, check the approved plan against the worktree and add regression coverage where applicable. The fix PR returns to review and then QA after a human-approved merge.
+
+Load `ponytail` and select `ultra` for implementation. Load `tdd` for behavior and regressions, using red–green–refactor at the seams covered by the approved plan or review findings. The plan gate still precedes implementation edits, including test edits. Use the project's approved Caveman revision when configured and keep full evidence in the artifacts. Apply SOLID and DRY where they improve maintainability. Graphify is optional in Claude Code once the project has agreed on its trigger and setup. [Bundled skills](../skills.md)
+
+Keep the main worktree free for the developer. Verify the plan again after editing plan tasks. Push the feature or fix branch and create or reconcile its PR against the configured target. Include the ticket, change ID, summary, checks and gaps. Save the pushed head and PR reference in the handoff.

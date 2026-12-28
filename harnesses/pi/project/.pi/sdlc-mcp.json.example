@@ -1,0 +1,46 @@
+{
+  "$schema": "https://pi.dev/schemas/mcp.schema.json",
+  "mcpServers": {
+    "sdlc-gitea": {
+      "enabled": false,
+      "command": "gitea-mcp",
+      "args": ["-t", "stdio"],
+      "env": {
+        "GITEA_HOST": "https://od.ibredencion.org/",
+        "GITEA_ACCESS_TOKEN": "${GITEA_ACCESS_TOKEN}",
+        "GITEA_READONLY": "true"
+      },
+      "description": "Read-only Gitea repository, issue, and pull request context; writes remain on the gt adapter."
+    },
+    "sdlc-dokploy": {
+      "enabled": false,
+      "command": "npx",
+      "args": ["-y", "@dokploy/mcp"],
+      "env": {
+        "DOKPLOY_URL": "https://dok.ibredencion.org/",
+        "DOKPLOY_API_KEY": "${DOKPLOY_API_KEY}",
+        "DOKPLOY_TOOL_PRESET": "minimal",
+        "DOKPLOY_REDACT_ENV": "true"
+      },
+      "description": "Dokploy environment status and logs using the configured account's permissions."
+    },
+    "sdlc-docker": {
+      "enabled": false,
+      "command": "docker",
+      "args": ["mcp", "gateway", "run", "--profile", "sdlc-qa"],
+      "description": "Docker MCP Gateway servers enabled in the operator-created sdlc-qa profile."
+    },
+    "sdlc-playwright": {
+      "enabled": false,
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest", "--isolated"],
+      "description": "Isolated Playwright browser session for approved QA hosts."
+    },
+    "sdlc-pinchtab": {
+      "enabled": false,
+      "command": "pinchtab",
+      "args": ["mcp"],
+      "description": "PinchTab browser MCP adapter; keep its configured domain policy restrictive."
+    }
+  }
+}

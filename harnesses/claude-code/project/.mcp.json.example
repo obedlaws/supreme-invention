@@ -1,0 +1,35 @@
+{
+  "mcpServers": {
+    "gitea": {
+      "command": "go",
+      "args": ["run", "gitea.com/gitea/gitea-mcp@latest", "-t", "stdio", "-r"],
+      "env": {
+        "GITEA_HOST": "https://od.ibredencion.org/",
+        "GITEA_ACCESS_TOKEN": "${GITEA_ACCESS_TOKEN}",
+        "GITEA_READONLY": "true"
+      }
+    },
+    "dokploy": {
+      "command": "npx",
+      "args": ["-y", "@dokploy/mcp"],
+      "env": {
+        "DOKPLOY_URL": "https://dok.ibredencion.org/",
+        "DOKPLOY_API_KEY": "${DOKPLOY_API_KEY}",
+        "DOKPLOY_TOOL_PRESET": "minimal",
+        "DOKPLOY_REDACT_ENV": "true"
+      }
+    },
+    "docker": {
+      "command": "docker",
+      "args": ["mcp", "gateway", "run", "--profile", "sdlc-qa"]
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest", "--isolated"]
+    },
+    "pinchtab": {
+      "command": "pinchtab",
+      "args": ["mcp"]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+---
+name: sdlc-validate
+description: Run strict OpenSpec validation against the exact plan revision, assess coverage, and report for human approval.
+---
+
+# SDLC validate
+
+Act as the `plan-reviewer` role. Read `workflow/README.md` and `workflow/roles/plan-reviewer.md`. Input must include the project, ticket or intake reference, relevant change/PR/revision, and latest handoff.
+
+
+Run `openspec validate <change-id> --strict` and check coverage, design clarity, scenarios, and task verifiability. Report the exact plan revision; a human owns approval.
+
+Use the harness role `sdlc-plan-reviewer` in a fresh role session (or select it as the primary agent). Complete only this stage. Preserve durable artifacts and emit a handoff conforming to `workflow/handoff.schema.json`, including status, artifact references, branch/revision, PR, and next action/blocker as applicable. Do not claim human decisions or remote writes that were not observed.

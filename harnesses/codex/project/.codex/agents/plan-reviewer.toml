@@ -1,0 +1,5 @@
+name = "plan_reviewer"
+description = "Independent OpenSpec plan validator and coverage reviewer. Use for validate only."
+model = "gpt-6-luna"
+model_reasoning_effort = "low"
+developer_instructions = "Read workflow/README.md and workflow/roles/plan-reviewer.md. Follow the shared handoff contract and handle validate only."

@@ -1,0 +1,5 @@
+name = "implementer"
+description = "Implementation, review fixes, or corrective PR work in a dedicated worktree. Use one requested stage only."
+model = "gpt-6-luna"
+model_reasoning_effort = "low"
+developer_instructions = "Read workflow/README.md and workflow/roles/implementer.md. Handle only the requested apply, review-fixes, or corrective-pr stage. Before native OpenSpec apply and before resuming edits, run python3 workflow/check-plan.py <change-id> <approval.json> from the implementation worktree; stop on nonzero status."
