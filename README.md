@@ -4,7 +4,32 @@ A local, OpenSpec-driven workflow for Claude Code, OpenCode, Codex, Pi and Googl
 
 ## Install into a project
 
-From this repository, point the installer at an existing project directory. Use `--dry-run` to preview the files.
+### sancor (Linux)
+
+`sancor` runs the workflow from any directory of a git project. Install a tagged release, then set up a project:
+
+```sh
+curl -fsSL https://<host>/install.sh | bash -s -- --version <tag>
+sancor doctor
+sancor init --dry-run   # from a project directory; lists files, writes nothing
+sancor init
+```
+
+| Command | Purpose |
+| --- | --- |
+| `sancor init [path] [--harness ...] [--dry-run] [--keep <path>]` | Install the workflow, skills and harness adapters, then run OpenSpec setup |
+| `sancor update [path] [--dry-run] [--yes]` | Show and apply changes to installed workflow files, keeping files the project edited |
+| `sancor validate <change-id> [path]` | Strict OpenSpec validation, prerequisites check and task coverage |
+| `sancor approve <change-id> [--by <name>]` | Record approval of a committed plan |
+| `sancor check <change-id> [path]` | Apply gate; exit 0 means apply may run |
+| `sancor doctor` | Report git, Python, OpenSpec, harness CLI and `gt` versions |
+| `sancor --version` | Print the sancor and bundled workflow versions |
+
+`sancor init` stops before copying when a file conflicts. Re-run with `--keep <path>` for each file you merged by hand. To remove sancor, run `bash install.sh --uninstall`; it removes only the sancor install and no project files.
+
+### From this repository
+
+Point the repository installer at an existing project directory. Use `--dry-run` to preview the files. It is the same logic `sancor init` uses.
 
 ```sh
 python3 install.py /path/to/project all --dry-run
