@@ -30,7 +30,7 @@ All other stages run in the primary checkout on `main`, and create no worktree a
 
 Use [handoff.schema.json](handoff.schema.json) for JSON handoffs. Store one record per stage attempt under `docs/handoff/` in the project. The installer creates this directory; scripts and stage prompts should also create it when running in an uninstalled project. Provide the handoff path to the next session. Use a stable intake reference until the tracker assigns a ticket, then link subsequent records to the tracker ticket. Use Git revision plus repository-relative path, or a durable URL, for evidence the next session must read. JSON paths alone are interpreted relative to the project root. Stages should write through a temporary file beside the destination and rename it into place.
 
-For `blocked`, state the missing prerequisite and next action. For `awaiting-approval`, identify the exact item and revision awaiting a human decision. For `failed`, provide evidence and the retry or corrective stage. If a stage emitted multiple tickets, write a handoff for each so they can advance independently.
+For `blocked`, state the missing prerequisite and next action. When apply completes some tasks and blocks others, use status `blocked`, list each blocked task in `blocked_tasks` with its prerequisite and unblock step, and set `blocker` to a summary. For `awaiting-approval`, identify the exact item and revision awaiting a human decision. For `failed`, provide evidence and the retry or corrective stage. If a stage emitted multiple tickets, write a handoff for each so they can advance independently.
 
 A plan reviewer waiting for approval can emit a handoff like this:
 
@@ -54,7 +54,7 @@ Reserve and persist a stable operation key before the first tracker write. Recor
 
 ## Approval gates
 
-Plan review runs strict validation and checks coverage at the recorded plan commit, following the rules in [stage isolation](#stage-isolation). After reviewing the report, the human records approval from the primary checkout with `python3 workflow/approve-plan.py <change-id>` (optionally `--by <name>`). This captures the current commit and writes `docs/handoff/approvals/<change-id>.json` in the primary checkout. Commit the reviewed plan first; approval is tied to that exact commit. The command uses Git's configured user name by default.
+Plan review runs strict validation, checks the `## Prerequisites` section with [check-prerequisites.py](check-prerequisites.py), and checks coverage at the recorded plan commit, following the rules in [stage isolation](#stage-isolation). Open prerequisites may be approved; apply then leaves the dependent tasks blocked. After reviewing the report, the human records approval from the primary checkout with `python3 workflow/approve-plan.py <change-id>` (optionally `--by <name>`). This captures the current commit and writes `docs/handoff/approvals/<change-id>.json` in the primary checkout. Commit the reviewed plan first; approval is tied to that exact commit. The command uses Git's configured user name by default.
 
 ```json
 {

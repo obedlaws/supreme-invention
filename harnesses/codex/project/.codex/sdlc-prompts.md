@@ -11,7 +11,7 @@ Pass the JSON handoff to the next session. Only `apply`, `review-fixes` and `cor
 - `validate`: “Run stage `validate` for [ticket], change [change-id], plan
   revision [revision]. Use `plan_reviewer` and
   `workflow/roles/plan-reviewer.md`; run `openspec validate <change-id>
-  --strict`.”
+  --strict` and `python3 workflow/check-prerequisites.py <change-id>`, and run `grill-with-docs` against the plan.”
 - `apply`: “Run stage `apply` for [ticket] and [change-id], using [approval
   record]. Use `implementer` and `workflow/roles/implementer.md`. In the
   implementation worktree, run `python3 workflow/check-plan.py <change-id>
