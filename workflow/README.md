@@ -6,7 +6,7 @@ Run one stage in a fresh role session. Provide the project root, project setting
 | --- | --- | --- | --- |
 | `intake` | [BA](roles/ba.md) | Original requirements, project docs, owner decisions | Clarification record and confirmed ticket references |
 | `propose` | [Planner](roles/planner.md) | Ticket and clarified decisions | Linked OpenSpec change and committed plan revision |
-| `validate` | [Plan reviewer](roles/plan-reviewer.md) | Ticket and exact plan revision | Strict validation and coverage report for the human reviewer |
+| `validate` | [Plan reviewer](roles/plan-reviewer.md) | Ticket and exact plan revision | Strict validation, coverage report and interactive plan grill with the human; no approval or doc writes |
 | `apply` | [Implementer](roles/implementer.md) | Human plan approval and reviewed revision | Verified feature PR and pushed head |
 | `pr-review` | [Code reviewer](roles/code-reviewer.md) | PR and current head | Findings, disposition and reviewed head for human merge |
 | `review-fixes` | [Implementer](roles/implementer.md) | Findings and existing PR | Updated head, checks and finding dispositions |
