@@ -4,7 +4,7 @@ The project installer copies the pinned skill files and their licenses. Claude C
 
 | Skill | Workflow use |
 | --- | --- |
-| `grill-with-docs` | Use during requirements intake. Load `grilling` and `domain-modeling` for the interview and decision documentation. Save the clarification record and wait for owner confirmation before creating tickets. Also run it against the plan during `validate` to find ambiguities and contradictions. |
+| `grill-with-docs` | Use during requirements intake. Load `grilling` and `domain-modeling` for the interview and decision documentation. Save the clarification record and wait for owner confirmation before creating tickets. Do not use it during `validate`; validate runs the `grilling` interview from `roles/plan-reviewer.md` with the human and writes no docs. |
 | `ponytail` | Use `ultra` in implementation, review fixes, and corrective PR stages. Apply it within the approved scope and keep verification and evidence complete. |
 | `tdd` | Use during behavior and regression changes. Test through the public seams covered by the approved plan or review findings. Start with a failing test, make it pass, then refactor while it stays green. Consult the bundled `codebase-design` skill when needed. |
 
