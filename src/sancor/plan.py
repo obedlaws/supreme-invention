@@ -1,8 +1,12 @@
 """The plan gate: validate, approve and check an OpenSpec change."""
 
+from pathlib import Path
+import io
 import re
 import subprocess
 import sys
+import tarfile
+import tempfile
 
 from sancor.project import SancorError, require_tool, run_workflow_script
 
@@ -52,28 +56,67 @@ def coverage(change):
     return rows, missing
 
 
+def committed_export(root, change_id, scratch):
+    """Export the committed openspec/ tree at HEAD into `scratch` and return its root.
+
+    Validation reads the committed revision, not the working tree, so the result
+    matches the plan commit that the human approves.
+    """
+    revision = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"],
+                              capture_output=True, text=True, check=True).stdout.strip()
+    archive = subprocess.run(["git", "-C", str(root), "archive", revision, "openspec"],
+                             capture_output=True, check=True).stdout
+    with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
+        tar.extractall(scratch, filter="data")
+    return Path(scratch), revision
+
+
+def uncommitted_changes(root, change_id):
+    status = subprocess.run(
+        ["git", "-C", str(root), "status", "--porcelain", "--",
+         f"openspec/changes/{change_id}"],
+        capture_output=True, text=True, check=True,
+    )
+    return status.stdout.strip()
+
+
 def validate(root, change_id):
-    """Run the three checks and return (report_lines, passed)."""
-    change = require_change(root, change_id)
+    """Run the checks on the committed plan revision and return (report_lines, passed)."""
+    require_change(root, change_id)
     lines, passed = [], True
 
+    dirty = uncommitted_changes(root, change_id)
+    if dirty:
+        lines.append(section("Committed revision", False,
+                             "Commit the plan before validating it. Uncommitted:\n" + dirty))
+        return lines, False
+    lines.append(section("Committed revision", True, "No uncommitted plan edits."))
+
     require_tool("openspec", "Install OpenSpec, then run `sancor doctor`.")
-    strict = subprocess.run(
-        ["openspec", "validate", change_id, "--strict"],
-        cwd=str(root), capture_output=True, text=True,
-    )
-    passed &= strict.returncode == 0
-    lines.append(section("OpenSpec strict validation", strict.returncode == 0,
-                         strict.stdout + strict.stderr))
+    with tempfile.TemporaryDirectory() as scratch:
+        export_root, revision = committed_export(root, change_id, scratch)
+        lines[0] = f"{lines[0]}\nRevision: {revision}"
+        change = export_root / "openspec" / "changes" / change_id
+        if not change.is_dir():
+            raise SancorError(f"OpenSpec change not found at the committed revision: {change_id}")
 
-    prerequisites = run_workflow_script(
-        "check-prerequisites.py", [change_id, "--root", str(root)], cwd=root, capture=True,
-    )
-    passed &= prerequisites.returncode == 0
-    lines.append(section("Prerequisites", prerequisites.returncode == 0,
-                         prerequisites.stdout + prerequisites.stderr))
+        strict = subprocess.run(
+            ["openspec", "validate", change_id, "--strict"],
+            cwd=str(export_root), capture_output=True, text=True,
+        )
+        passed &= strict.returncode == 0
+        lines.append(section("OpenSpec strict validation", strict.returncode == 0,
+                             strict.stdout + strict.stderr))
 
-    rows, missing = coverage(change)
+        prerequisites = run_workflow_script(
+            "check-prerequisites.py", [change_id, "--root", str(export_root)],
+            cwd=export_root, capture=True,
+        )
+        passed &= prerequisites.returncode == 0
+        lines.append(section("Prerequisites", prerequisites.returncode == 0,
+                             prerequisites.stdout + prerequisites.stderr))
+
+        rows, missing = coverage(change)
     passed &= not missing
     body = "\n".join(f"{title}: {', '.join(ids) if ids else 'NOT COVERED'}" for title, ids in rows)
     lines.append(section("Task coverage", not missing, body or "(no requirements)"))

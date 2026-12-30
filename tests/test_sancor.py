@@ -225,6 +225,21 @@ class PlanGate(GitProject):
         self.assertEqual(code, 0, output)
         self.assertIn("Validation passed.", output)
 
+    def test_validate_refuses_uncommitted_plan(self):
+        write_change(self.project, "greeting", PROPOSAL_WITH, TASKS_COVERED)
+        code, output = capture(sancor_main, ["validate", "greeting", str(self.project)])
+        self.assertEqual(code, 1)
+        self.assertIn("== Committed revision: FAIL", output)
+
+    def test_validate_reports_the_committed_revision(self):
+        change = write_change(self.project, "greeting", PROPOSAL_WITH, TASKS_COVERED)
+        self.commit_all("plan")
+        head = git(self.project, "rev-parse", "HEAD")
+        code, output = capture(sancor_main, ["validate", "greeting", str(self.project)])
+        self.assertEqual(code, 0, output)
+        self.assertIn(f"Revision: {head}", output)
+        self.assertEqual((change / "tasks.md").read_text(), TASKS_COVERED)
+
     def test_validate_reports_uncovered_requirement(self):
         write_change(self.project, "greeting", PROPOSAL_WITH, TASKS_UNCOVERED)
         self.commit_all("plan")
