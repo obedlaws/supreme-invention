@@ -21,6 +21,20 @@
     "pr": { "type": ["string", "null"], "minLength": 1 },
     "next_action": { "type": "string", "minLength": 1 },
     "blocker": { "type": "string", "minLength": 1 },
+    "blocked_tasks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["task", "prerequisite", "unblock_step"],
+        "properties": {
+          "task": { "type": "string", "minLength": 1 },
+          "prerequisite": { "type": "string", "minLength": 1 },
+          "unblock_step": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    },
     "decision_ref": { "type": "string", "minLength": 1 },
     "operation_key": { "type": "string", "minLength": 1 }
   },
