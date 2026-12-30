@@ -92,14 +92,25 @@ def check_plan(change_id, approval_path):
         raise ValueError(f"Plan edits require review: {', '.join(differences)}")
 
 
+def primary_checkout(root):
+    # The first entry of `git worktree list` is the primary checkout, which holds
+    # the approval records written by approve-plan.py. Implementation worktrees
+    # do not contain them, so the default approval path must resolve there.
+    output = git(root, "worktree", "list", "--porcelain").decode()
+    first = output.split("\n", 1)[0]
+    if not first.startswith("worktree "):
+        raise ValueError("Git did not report the primary checkout.")
+    return Path(first[len("worktree "):])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("change_id")
-    parser.add_argument("approval", type=Path, nargs="?", help="Defaults to docs/handoff/approvals/<change-id>.json")
+    parser.add_argument("approval", type=Path, nargs="?", help="Defaults to docs/handoff/approvals/<change-id>.json in the primary checkout")
     args = parser.parse_args()
     try:
         root = Path(git(Path.cwd(), "rev-parse", "--show-toplevel").decode().rstrip("\n"))
-        approval = args.approval or root / "docs" / "handoff" / "approvals" / f"{args.change_id}.json"
+        approval = args.approval or primary_checkout(root) / "docs" / "handoff" / "approvals" / f"{args.change_id}.json"
         check_plan(args.change_id, approval)
     except subprocess.CalledProcessError:
         print("Blocked: Git could not resolve the workspace or the approved commit.", file=sys.stderr)

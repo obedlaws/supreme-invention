@@ -5,4 +5,4 @@ disable-model-invocation: true
 argument-hint: "<ticket reference> <change-id> <plan revision> [handoff path]"
 ---
 
-Run shared stage `validate`. Read `workflow/README.md` and `workflow/roles/plan-reviewer.md`. Use `plan-reviewer` in a session separate from planning. Check out and verify the exact plan revision, run `openspec validate <change-id> --strict`, assess ticket coverage, then report evidence and any gaps to the human. Do not create an approval record or imply approval. Context: $ARGUMENTS
+Run shared stage `validate`. Read `workflow/README.md` and `workflow/roles/plan-reviewer.md`. Use `plan-reviewer` in a session separate from planning. Verify the exact plan revision in the primary checkout or a `git archive` export, without creating a worktree or branch, run `openspec validate <change-id> --strict`, assess ticket coverage, then report evidence and any gaps to the human. Do not create an approval record or imply approval. Context: $ARGUMENTS

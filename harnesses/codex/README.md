@@ -2,7 +2,7 @@
 
 This adapter installs trusted-project settings, role definitions and stage prompts under `.codex/`. The shared workflow, role instructions, and handoff schema are
 installed separately under `workflow/`. Use fresh sessions for stage boundaries
-and keep ticket work in dedicated Git worktrees.
+and keep implementation work (`apply`, `review-fixes`, `corrective-pr`) in dedicated Git worktrees. Other stages run in the primary checkout on `main` without a worktree or branch.
 
 ## Account, CLI and model setup
 
@@ -84,7 +84,7 @@ change:
    read-only, role-appropriate check against each configured service. Verify
    Gitea `gt` compatibility and authentication before any ticket or PR write.
 4. Confirm OpenSpec and `openspec validate <change-id> --strict` are available.
-   In a disposable test worktree, confirm the plan gate rejects a missing or
+   In a disposable test clone, confirm the plan gate rejects a missing or
    stale approval and accepts an approval that matches the committed plan.
 5. Confirm the selected browser/desktop QA tool can reach its test environment;
    exercise container startup, logs and cleanup through the selected Docker

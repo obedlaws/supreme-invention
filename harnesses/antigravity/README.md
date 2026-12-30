@@ -25,7 +25,7 @@ Subscription and account access can only be verified in the operator's signed-in
 
 ## Stage entry points
 
-Type the stage skill slash command in `agy`. The skill instructs the agent to load the named shared role and emit a handoff matching `workflow/handoff.schema.json`.
+Type the stage skill slash command in `agy`. The skill instructs the agent to load the named shared role and emit a handoff matching `workflow/handoff.schema.json`. Only `apply`, `review-fixes` and `corrective-pr` create worktrees; the other stages run in the primary checkout on `main` without a worktree or branch.
 
 | Stage | Skill | Role |
 | --- | --- | --- |
@@ -62,7 +62,7 @@ On the target project, complete these operator checks before the pilot:
 2. Check `/agents` for all six `sdlc-*` agents and `/skills` for all nine stage skills. If files were added while a conversation is open, run `/skills reload` or start a new conversation.
 3. Verify an available Gemini model in a harmless prompt for every role; record actual model IDs, tier, subscription access, and quota status in the setup handoff.
 4. Confirm native OpenSpec propose/apply skills are discoverable alongside the `sdlc-*` stage skills.
-5. Verify the apply skill's prompt requires the plan gate before native apply and resume. In a disposable implementation worktree, test the shared checker with an operator-created valid approval fixture; only use a stale/mismatched fixture when one was prepared for that purpose.
+5. Verify the apply skill's prompt requires the plan gate before native apply and resume. In a disposable clone, test the shared checker with an operator-created valid approval fixture; only use a stale/mismatched fixture when one was prepared for that purpose.
 6. Run `agy mcp list` and verify each selected server's status and role-required operation with non-production data. Mark unavailable integrations as blocked/unconfigured.
 7. Confirm each emitted handoff validates against `workflow/handoff.schema.json`. Dry-run the installer into an empty temporary project and inspect the installed paths.
 
