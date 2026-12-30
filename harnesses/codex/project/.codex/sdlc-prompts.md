@@ -2,7 +2,7 @@
 
 Run one stage in one fresh Codex session. Read `workflow/README.md` and the
 matching shared role file. Replace bracketed values with project references.
-Pass the JSON handoff to the next session.
+Pass the JSON handoff to the next session. Only `apply`, `review-fixes` and `corrective-pr` create a worktree; the other stages run in the primary checkout on `main`.
 
 - `intake`: “Run stage `intake` for [requirements path]. Use the `ba` custom
   agent and follow `workflow/roles/ba.md`.”

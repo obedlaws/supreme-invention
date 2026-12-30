@@ -20,7 +20,9 @@ Confirm that the installed project can load `ponytail`, `tdd`, and `grill-with-d
 
 ## Worktree setup
 
-For a new feature branch, fetch the configured remote and use `git worktree add -b <feature-branch> <worktree-path> <remote>/<target-branch>`. Bring the versioned OpenSpec plan into that worktree before applying it, for example by cherry-picking the plan-only commit after fetching its branch. The adapter reads `docs/handoff/approvals/<change-id>.json` by default. On retry, use `git worktree list` to locate the existing worktree and reuse its branch. Start review in a separate session with the approved plan revision or the exact PR head available locally. Perform post-merge QA from the exact merged revision, using a separate checkout if needed.
+Only `apply`, `review-fixes` and `corrective-pr` create worktrees. Planning (`propose`), plan review (`validate`), PR review (`pr-review`) and post-merge QA run in the primary checkout on `main` without a worktree or branch; see [stage isolation](README.md#stage-isolation).
+
+For a new feature branch, fetch the configured remote and use `git worktree add -b <feature-branch> <worktree-path> <remote>/<target-branch>`. The target branch already contains the committed plan from `propose`, so no cherry-pick is needed. Run `python3 workflow/check-plan.py <change-id>` in the worktree. It reads `docs/handoff/approvals/<change-id>.json` from the primary checkout by default. Parallel tickets each get their own worktree and branch and share that approval location. On retry, use `git worktree list` to locate the existing worktree and reuse its branch. Start review in a separate session with the approved plan revision or the exact PR head fetched without checkout. Perform post-merge QA from the exact merged revision in the primary checkout, or in a clone the operator provides.
 
 ## Gitea and `gt`
 

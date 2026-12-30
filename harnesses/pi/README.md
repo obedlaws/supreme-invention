@@ -34,7 +34,7 @@ Pi can use subscription sign-in, a provider API key, or a local model. Use only 
 
 ## Running stages
 
-Start one fresh Pi session in the applicable checkout, choose the configured model, and invoke the corresponding slash command with the ticket/reference, change ID, exact revision, environment, or previous handoff as required. Every stage should write a durable machine-readable handoff conforming to `workflow/handoff.schema.json`; save it through a temporary file beside its destination and rename it into place. Never put secrets or full session transcripts in handoffs.
+Only `apply`, `review-fixes` and `corrective-pr` create worktrees; run the other stages in the primary checkout on `main` without a worktree or branch. Start one fresh Pi session in the applicable checkout, choose the configured model, and invoke the corresponding slash command with the ticket/reference, change ID, exact revision, environment, or previous handoff as required. Every stage should write a durable machine-readable handoff conforming to `workflow/handoff.schema.json`; save it through a temporary file beside its destination and rename it into place. Never put secrets or full session transcripts in handoffs.
 
 | Stage command | Role | Native entry point or gate |
 | --- | --- | --- |
